@@ -1,0 +1,34 @@
+<div style="font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+  <h2 style="color: #2c3e50; text-align: center;">{{ tituloApp }}</h2>
+
+  <!-- Formulario para agregar -->
+  <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <input
+      type="text"
+      [(ngModel)]="nuevaTareaTexto"
+      placeholder="Escribe una nueva tarea..."
+      style="flex: 1; padding: 8px; font-size: 14px;"
+    />
+    <button (click)="agregarTarea()" style="padding: 8px 16px; background-color: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Agregar
+    </button>
+  </div>
+
+  <!-- Lista de Tareas -->
+  <ul style="list-style: none; padding: 0;">
+    <li *ngFor="let item of tareas" style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee;">
+      <span
+        (click)="cambiarEstado(item)"
+        [style.text-decoration]="item.completada ? 'line-through' : 'none'"
+        [style.color]="item.completada ? '#7f8c8d' : '#2c3e50'"
+        style="cursor: pointer; flex: 1;"
+      >
+        {{ item.completada ? '✅' : '⏳' }} {{ item.titulo }}
+      </span>
+
+      <button (click)="eliminarTarea(item.id)" style="background-color: #e74c3c; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+        X
+      </button>
+    </li>
+  </ul>
+</div>
